@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bragg Calc">
+<meta name="format-detection" content="telephone=no">
+<title>WeirdKittyZ Calculator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="angle">
+<div class="statusbar-strip" aria-hidden="true"></div>
+
+<header class="topbar">
+  <h1>WeirdKittyZ Calculator</h1>
+</header>
+
+<main id="main">
+
+  <!-- Unit cell: shared by the Angle and d & 2θ tabs -->
+  <section class="card lattice" id="latticeCard" aria-labelledby="latTitle">
+    <div class="card-head">
+      <h2 id="latTitle">Unit cell</h2>
+      <span class="hint">used by Angle and d &amp; 2θ</span>
+    </div>
+    <div class="grid3">
+      <label class="field"><span>a (Å)</span><input id="lat_a" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <label class="field"><span>b (Å)</span><input id="lat_b" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <label class="field"><span>c (Å)</span><input id="lat_c" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <label class="field"><span>α (°)</span><input id="lat_alpha" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <label class="field"><span>β (°)</span><input id="lat_beta" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <label class="field"><span>γ (°)</span><input id="lat_gamma" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+    </div>
+  </section>
+
+  <!-- Angle between two HKLs -->
+  <section class="card panel" id="panel-angle" data-panel="angle" aria-labelledby="angleTitle">
+    <h2 id="angleTitle">Angle between two HKLs</h2>
+    <p class="row-label">Plane 1</p>
+    <div class="grid3" data-hkl="h1,k1,l1" data-names="h₁,k₁,l₁"></div>
+    <p class="row-label">Plane 2</p>
+    <div class="grid3" data-hkl="h2,k2,l2" data-names="h₂,k₂,l₂"></div>
+    <div class="keystrip" data-keys-for="angle"></div>
+    <button type="button" class="primary" id="angleBtn">Calculate angle</button>
+    <p class="error" id="angleErr" role="alert"></p>
+    <div class="results-head"><span>Results</span><button type="button" class="linkbtn" data-clear="angle">Clear</button></div>
+    <ol class="results" id="angleResults"></ol>
+  </section>
+
+  <!-- HKL Bragg calculator -->
+  <section class="card panel" id="panel-bragg" data-panel="bragg" aria-labelledby="braggTitle">
+    <h2 id="braggTitle">HKL Bragg calculator</h2>
+    <div class="lambda-row">
+      <label class="field grow"><span>Wavelength λ (Å)</span><input id="lambda" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <button type="button" class="secondary" id="pickLambdaBtn">Pick…</button>
+    </div>
+    <p class="row-label">Plane</p>
+    <div class="grid3" data-hkl="h,k,l" data-names="h,k,l"></div>
+    <div class="keystrip" data-keys-for="bragg"></div>
+    <button type="button" class="primary" id="braggBtn">Calculate d-spacing and 2θ</button>
+    <p class="error" id="braggErr" role="alert"></p>
+    <div class="results-head"><span>Results</span><button type="button" class="linkbtn" data-clear="bragg">Clear</button></div>
+    <ol class="results" id="braggResults"></ol>
+  </section>
+
+  <!-- Photon energy -->
+  <section class="panel energy-panel" id="panel-energy" data-panel="energy" aria-label="Energy conversions">
+    <p class="hint center">Type in either box. The other one fills in.</p>
+
+    <div class="card conv" data-conv="photon">
+      <h2>X-ray photon</h2>
+      <div class="conv-row">
+        <label class="field"><span>Energy (eV)</span><input id="ph_ev" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+        <span class="conv-arrow" aria-hidden="true">⇄</span>
+        <label class="field"><span>Wavelength (Å)</span><input id="ph_A" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+      </div>
+      <p class="error" id="ph_err" role="alert"></p>
+      <div class="conv-foot">
+        <span class="formula">λ (Å) = 12398.425 / E (eV)</span>
+        <button type="button" class="secondary small-btn" data-use-lambda="ph_A">Use as λ</button>
+      </div>
+    </div>
+
+    <div class="card conv" data-conv="neutron">
+      <h2>Neutron</h2>
+      <div class="conv-row">
+        <label class="field"><span>Energy (meV)</span><input id="ne_meV" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+        <span class="conv-arrow" aria-hidden="true">⇄</span>
+        <label class="field"><span>Wavelength (Å)</span><input id="ne_A" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+      </div>
+      <p class="error" id="ne_err" role="alert"></p>
+      <div class="conv-foot">
+        <span class="formula" id="neFormula">E (meV) = 81.8042 / λ² (Å)</span>
+        <button type="button" class="secondary small-btn" data-use-lambda="ne_A">Use as λ</button>
+      </div>
+    </div>
+
+    <div class="card conv" data-conv="temp">
+      <h2>Energy ⇄ temperature</h2>
+      <div class="conv-row">
+        <label class="field"><span>Energy (meV)</span><input id="t_meV" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+        <span class="conv-arrow" aria-hidden="true">⇄</span>
+        <label class="field"><span>Temperature (K)</span><input id="t_K" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+      </div>
+      <p class="error" id="t_err" role="alert"></p>
+      <div class="conv-foot">
+        <span class="formula" id="tFormula">T (K) = E (meV) × 11.6045  (E = k<sub>B</sub>T)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common wavelengths -->
+  <section class="card panel" id="panel-lambda" data-panel="lambda" aria-labelledby="lambdaTitle">
+    <h2 id="lambdaTitle">Common X-ray wavelengths</h2>
+    <p class="hint">Tap one to use it in the Bragg calculator.</p>
+    <ul class="wl-list" id="wlList"></ul>
+  </section>
+
+  <footer class="copyright" id="copyright"></footer>
+</main>
+
+<nav class="tabbar" aria-label="Sections">
+  <button type="button" class="tab" data-tab="angle"><span class="tab-ico">∠</span><span class="tab-txt">Angle</span></button>
+  <button type="button" class="tab" data-tab="bragg"><span class="tab-ico">θ</span><span class="tab-txt">d &amp; 2θ</span></button>
+  <button type="button" class="tab" data-tab="energy"><span class="tab-ico">eV</span><span class="tab-txt">Energy</span></button>
+  <button type="button" class="tab" data-tab="lambda"><span class="tab-ico">λ</span><span class="tab-txt">Wavelengths</span></button>
+</nav>
+
+<!-- Bottom sheet: pick a wavelength -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="lambdaSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Pick a wavelength</h2>
+    <button type="button" class="linkbtn" id="sheetClose">Close</button>
+  </div>
+  <ul class="wl-list" id="wlSheetList"></ul>
+</div>
+
+<div class="update-banner" id="updateBanner" hidden>
+  <span>A new version is ready.</span>
+  <button type="button" class="primary small" id="updateBtn">Update now</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
