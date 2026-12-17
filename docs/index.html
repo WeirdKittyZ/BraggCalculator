@@ -124,6 +124,116 @@
     <ul class="wl-list" id="wlList"></ul>
   </section>
 
+  <!-- More: updates, Home Screen guide, how it works -->
+  <section class="panel more-panel" id="panel-more" data-panel="more" aria-label="More">
+
+    <div class="card" id="updateCard">
+      <h2>Check for update</h2>
+      <p class="more-line">You are using <strong id="curVersion"></strong>.</p>
+      <button type="button" class="primary" id="checkUpdateBtn">Check for update</button>
+      <p class="status" id="updateStatus" role="status" aria-live="polite"></p>
+      <p class="hint">Needs internet. A new version can take about 10 minutes to show up after it is put on GitHub. Nothing changes until you tap <strong>Update now</strong>.</p>
+    </div>
+
+    <div class="card" id="installCard">
+      <h2>Add to Home Screen</h2>
+      <p class="status ok" id="installedNote" hidden>✓ You are using the installed app.</p>
+      <ol class="steps">
+        <li>Open <strong>weirdkittyz.github.io/BraggCalculator</strong> in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> button
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H5v11h14V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>.
+          On iPhone it is at the bottom; on iPad, at the top right. On newer iOS you may need to tap <strong>•••</strong> first, then <strong>Share</strong>.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>.
+          If you don't see it, tap <strong>Edit Actions</strong> or <strong>View More</strong> at the bottom of the list.</li>
+        <li>If there is an <strong>Open as Web App</strong> switch, leave it on. Tap <strong>Add</strong>.</li>
+        <li>Open the app from the cat icon on your Home Screen. After the first time it works with no internet.</li>
+      </ol>
+      <p class="hint">Results are not saved after the app is closed; only the numbers you typed are remembered.</p>
+    </div>
+
+    <div class="card" id="howCard">
+      <h2>How the calculations work</h2>
+      <p class="hint">Tap a topic to open it. Angles in degrees, lengths in Å.</p>
+
+      <details>
+        <summary>Unit cell volume</summary>
+        <p>From the cell lengths a, b, c and angles α, β, γ:</p>
+        <p class="eq">V = abc·√(1 − cos²α − cos²β − cos²γ + 2·cosα·cosβ·cosγ)</p>
+        <p>For a cubic cell this is just V = a³.</p>
+      </details>
+
+      <details>
+        <summary>Reciprocal lattice</summary>
+        <p>Each set of planes (h k l) has a normal vector in the reciprocal lattice:</p>
+        <p class="eq">a* = (b × c)/V, b* = (c × a)/V, c* = (a × b)/V</p>
+        <p class="eq">G<sub>hkl</sub> = h·a* + k·b* + l·c*</p>
+        <p>G points at right angles to the planes, and its length is 1/d.</p>
+      </details>
+
+      <details>
+        <summary>Angle between two planes</summary>
+        <p>The angle between two planes is the angle between their normals G₁ and G₂:</p>
+        <p class="eq">cos φ = (G₁ · G₂) / (|G₁|·|G₂|)</p>
+        <p>Example: in any cubic cell, (1 1 1) and (1 −1 0) are at 90.00°.</p>
+      </details>
+
+      <details>
+        <summary>d-spacing</summary>
+        <p>The distance between neighbouring (h k l) planes:</p>
+        <p class="eq">d = 1 / |G<sub>hkl</sub>|</p>
+        <p>The app uses the full formula that works for any cell (triclinic). For a cubic cell it becomes</p>
+        <p class="eq">d = a / √(h² + k² + l²)</p>
+        <p>h, k, l can be fractions: (½ ½ 0) has twice the d of (1 1 0). This is handy for superlattice peaks.</p>
+      </details>
+
+      <details>
+        <summary>Bragg's law and 2θ</summary>
+        <p>A peak appears when waves reflected from neighbouring planes add up:</p>
+        <p class="eq">λ = 2d·sinθ ⇒ 2θ = 2·arcsin(λ / 2d)</p>
+        <p>If λ is bigger than 2d, there is no angle that works, so the peak can't be reached at that wavelength.</p>
+        <p>Example: Si (1 1 1), a = 5.431 Å, Cu Kα1 (1.540562 Å): d = 3.136 Å, 2θ = 28.441°.</p>
+      </details>
+
+      <details>
+        <summary>Q (momentum transfer)</summary>
+        <p>Q is the change in the wave's wavevector. It doesn't depend on wavelength, so it is a good way to compare X-ray and neutron data:</p>
+        <p class="eq">Q = 4π/λ · sin(2θ/2) = 2π/d</p>
+        <p>Example: Si (1 1 1) gives Q = 2.004 Å⁻¹.</p>
+      </details>
+
+      <details>
+        <summary>X-ray photon energy ⇄ wavelength</summary>
+        <p>For light, energy and wavelength are linked by Planck's constant h and the speed of light c:</p>
+        <p class="eq">E = hc / λ ⇒ λ (Å) = 12398.425 / E (eV)</p>
+        <p>Example: 8047.8 eV (Cu Kα1) is 1.5406 Å. The constant is the same one the PC version uses.</p>
+      </details>
+
+      <details>
+        <summary>Neutron energy ⇄ wavelength</summary>
+        <p>Neutrons have mass m<sub>n</sub>, so their energy is kinetic energy, and their wavelength comes from de Broglie (λ = h/mv):</p>
+        <p class="eq">E = h² / (2·m<sub>n</sub>·λ²) ⇒ E (meV) = 81.8042 / λ² (Å)</p>
+        <p>Example: thermal neutrons at 25.3 meV have λ = 1.798 Å. Because of the λ², halving the wavelength needs 4× the energy.</p>
+      </details>
+
+      <details>
+        <summary>Energy ⇄ temperature</summary>
+        <p>A thermal energy E matches a temperature T through Boltzmann's constant k<sub>B</sub>:</p>
+        <p class="eq">E = k<sub>B</sub>·T ⇒ T (K) = E (meV) × 11.6045</p>
+        <p>Examples: 1 meV ≈ 11.60 K; room temperature (300 K) ≈ 25.85 meV.</p>
+      </details>
+
+      <details>
+        <summary>Constants used</summary>
+        <p>Planck constant h = 6.62607015 × 10⁻³⁴ J·s<br>
+           Neutron mass m<sub>n</sub> = 1.67492749804 × 10⁻²⁷ kg<br>
+           Electron charge e = 1.602176634 × 10⁻¹⁹ C<br>
+           Boltzmann constant k<sub>B</sub> = 1.380649 × 10⁻²³ J/K<br>
+           (CODATA 2018)</p>
+      </details>
+    </div>
+  </section>
+
   <footer class="copyright" id="copyright"></footer>
 </main>
 
@@ -131,7 +241,8 @@
   <button type="button" class="tab" data-tab="angle"><span class="tab-ico">∠</span><span class="tab-txt">Angle</span></button>
   <button type="button" class="tab" data-tab="bragg"><span class="tab-ico">θ</span><span class="tab-txt">d &amp; 2θ</span></button>
   <button type="button" class="tab" data-tab="energy"><span class="tab-ico">eV</span><span class="tab-txt">Energy</span></button>
-  <button type="button" class="tab" data-tab="lambda"><span class="tab-ico">λ</span><span class="tab-txt">Wavelengths</span></button>
+  <button type="button" class="tab" data-tab="lambda"><span class="tab-ico">λ</span><span class="tab-txt">λ list</span></button>
+  <button type="button" class="tab" data-tab="more"><span class="tab-ico">⋯</span><span class="tab-txt">More</span></button>
 </nav>
 
 <!-- Bottom sheet: pick a wavelength -->

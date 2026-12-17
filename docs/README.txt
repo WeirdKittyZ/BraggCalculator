@@ -1,6 +1,6 @@
 WeirdKittyZ Calculator - web app (iPhone)
 =========================================
-Version 1.1.1. The web version of "WeirdKittyZ Calculator.py".
+Version 1.2. The web version of "WeirdKittyZ Calculator.py".
 
 What it does
 - Angle between two HKL planes
@@ -10,6 +10,7 @@ What it does
     Neutron       meV <-> Å     E = 81.8042 / λ²    (from CODATA constants)
     Energy        meV <-> K     T = E × 11.6045     (E = kB·T)
 - Common X-ray wavelengths (tap one to use it as λ)
+- More: check for update, Add to Home Screen guide, how the calculations work
 The formulas are the same as in function.py. Tested on 2,990 random cells
 (cubic, hexagonal, monoclinic, triclinic): every number shown matches the
 PC app. One difference: for parallel planes such as (1 0 0) and (2 0 0) the PC

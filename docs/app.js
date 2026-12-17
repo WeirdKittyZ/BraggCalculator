@@ -3,7 +3,7 @@
    Nothing is sent over the network; inputs and results stay in this device's browser storage. */
 'use strict';
 
-const APP_VERSION = '1.1.1';   // bump together with VERSION in sw.js for every release
+const APP_VERSION = '1.2';   // bump together with VERSION in sw.js for every release
 
 /* =====================================================================
    Maths (same formulas as function.py)
@@ -561,11 +561,47 @@ $('copyright').textContent =
   `© 2026 WeirdKittyZ. Built with Anthropic Claude. Version ${APP_VERSION}. All rights reserved.`;
 renderResults('angle');
 renderResults('bragg');
-document.body.dataset.tab = ['angle', 'bragg', 'energy', 'lambda'].includes(state.tab) ? state.tab : 'angle';
+document.body.dataset.tab = ['angle', 'bragg', 'energy', 'lambda', 'more'].includes(state.tab) ? state.tab : 'angle';
+
+/* =====================================================================
+   More tab: installed check
+   ===================================================================== */
+$('curVersion').textContent = `version ${APP_VERSION}`;
+const isInstalled = window.navigator.standalone === true ||
+  (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+$('installedNote').hidden = !isInstalled;
 
 /* =====================================================================
    Offline + updates only when "Update now" is tapped
    ===================================================================== */
+function setUpdateStatus(text, kind) {
+  const s = $('updateStatus');
+  s.textContent = text;
+  s.className = 'status' + (kind ? ' ' + kind : '');
+}
+
+// Ask a waiting service worker which version it holds.
+function askVersion(worker) {
+  return new Promise((resolve) => {
+    const ch = new MessageChannel();
+    const timer = setTimeout(() => resolve(null), 1500);
+    ch.port1.onmessage = (e) => { clearTimeout(timer); resolve(e.data); };
+    worker.postMessage('GET_VERSION', [ch.port2]);
+  });
+}
+
+// Wait until a newly found version has finished downloading.
+function waitInstalled(worker) {
+  return new Promise((resolve) => {
+    if (worker.state !== 'installing') { resolve(worker.state); return; }
+    worker.addEventListener('statechange', () => {
+      if (worker.state !== 'installing') resolve(worker.state);
+    });
+  });
+}
+
+let swReg = null;
+
 if ('serviceWorker' in navigator) {
   let updateRequested = false;
 
@@ -573,26 +609,59 @@ if ('serviceWorker' in navigator) {
     if (updateRequested) location.reload();
   });
 
+  const offerUpdate = async () => {
+    if (!swReg || !swReg.waiting || !navigator.serviceWorker.controller) return false;
+    const v = await askVersion(swReg.waiting);
+    $('updateBanner').querySelector('span').textContent =
+      v ? `Version ${v} is ready.` : 'A new version is ready.';
+    $('updateBanner').hidden = false;
+    $('updateBtn').onclick = () => {
+      updateRequested = true;
+      $('updateBtn').disabled = true;
+      swReg.waiting.postMessage('SKIP_WAITING');
+    };
+    setUpdateStatus(v ? `Version ${v} is ready. Tap Update now.` : 'A new version is ready. Tap Update now.', 'ok');
+    return true;
+  };
+
   window.addEventListener('load', async () => {
     try {
-      const reg = await navigator.serviceWorker.register('sw.js');
-      const offerUpdate = () => {
-        if (!reg.waiting || !navigator.serviceWorker.controller) return;
-        $('updateBanner').hidden = false;
-        $('updateBtn').onclick = () => {
-          updateRequested = true;
-          $('updateBtn').disabled = true;
-          reg.waiting.postMessage('SKIP_WAITING');
-        };
-      };
+      swReg = await navigator.serviceWorker.register('sw.js');
       offerUpdate();
-      reg.addEventListener('updatefound', () => {
-        const w = reg.installing;
+      swReg.addEventListener('updatefound', () => {
+        const w = swReg.installing;
         if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') offerUpdate(); });
       });
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        if (document.visibilityState === 'visible') swReg.update().catch(() => {});
       });
     } catch (e) { /* offline support not available here */ }
   });
+
+  $('checkUpdateBtn').addEventListener('click', async () => {
+    const btn = $('checkUpdateBtn');
+    if (!swReg) { setUpdateStatus('Updates are not ready yet. Try again in a moment.', 'bad'); return; }
+    if (navigator.onLine === false) { setUpdateStatus('No internet connection. Try again when you are online.', 'bad'); return; }
+    btn.disabled = true;
+    setUpdateStatus('Checking…');
+    try {
+      await swReg.update();
+      if (swReg.installing) {
+        setUpdateStatus('Downloading the new version…');
+        await waitInstalled(swReg.installing);
+      }
+      if (!(await offerUpdate())) {
+        setUpdateStatus(`You have the latest version (${APP_VERSION}).`, 'ok');
+      }
+    } catch (e) {
+      setUpdateStatus(navigator.onLine === false
+        ? 'No internet connection. Try again when you are online.'
+        : 'Could not reach GitHub. Try again later.', 'bad');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+} else {
+  $('checkUpdateBtn').disabled = true;
+  setUpdateStatus('This browser does not support updates or offline use.', 'bad');
 }

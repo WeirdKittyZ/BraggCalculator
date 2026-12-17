@@ -80,7 +80,8 @@ main {
 body[data-tab="angle"]  #panel-angle,
 body[data-tab="bragg"]  #panel-bragg,
 body[data-tab="energy"] #panel-energy,
-body[data-tab="lambda"] #panel-lambda { display: block; }
+body[data-tab="lambda"] #panel-lambda,
+body[data-tab="more"]   #panel-more { display: block; }
 .lattice { display: none; }
 body[data-tab="angle"] .lattice,
 body[data-tab="bragg"] .lattice { display: block; }
@@ -211,7 +212,38 @@ input.invalid { border-color: var(--error); box-shadow: 0 0 0 3px #f9dedc; }
 body[data-tab="angle"]  .tab[data-tab="angle"],
 body[data-tab="bragg"]  .tab[data-tab="bragg"],
 body[data-tab="energy"] .tab[data-tab="energy"],
-body[data-tab="lambda"] .tab[data-tab="lambda"] { color: #5b3fb8; }
+body[data-tab="lambda"] .tab[data-tab="lambda"],
+body[data-tab="more"]   .tab[data-tab="more"] { color: #5b3fb8; }
+
+/* More tab */
+.more-line { margin: 0 0 4px; }
+.status { font-size: 15px; margin: 10px 0 6px; }
+.status:empty { display: none; }
+.status.ok { color: #1e7a3c; font-weight: 600; }
+.status.bad { color: var(--error); }
+.steps { margin: 0 0 8px; padding-left: 22px; }
+.steps li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.ico { width: 20px; height: 20px; vertical-align: -4px; color: #2f6fe0; }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary {
+  list-style: none;
+  min-height: 46px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; cursor: pointer;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "›"; font-size: 22px; color: var(--muted); transition: transform 0.15s; }
+details[open] summary::after { transform: rotate(90deg); }
+details p { margin: 0 0 8px; font-size: 15px; }
+.eq {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+  overflow-x: auto;
+  white-space: nowrap;
+}
 
 /* Bottom sheet */
 .sheet-backdrop {
@@ -273,6 +305,7 @@ body[data-tab="lambda"] .tab[data-tab="lambda"] { color: #5b3fb8; }
       "lat    lat"
       "angle  bragg"
       "lambda energy"
+      "more   more"
       "copy   copy";
     gap: 0 14px;
     align-items: start;
@@ -285,6 +318,8 @@ body[data-tab="lambda"] .tab[data-tab="lambda"] { color: #5b3fb8; }
   #panel-bragg  { grid-area: bragg; }
   #panel-energy { grid-area: energy; }
   #panel-lambda { grid-area: lambda; }
+  #panel-more   { grid-area: more; display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+  #howCard      { grid-column: 1 / -1; }
   .copyright { grid-area: copy; }
   .results { max-height: 260px; overflow-y: auto; }
   .update-banner, .toast { bottom: 16px; }

@@ -1,7 +1,7 @@
 /* WeirdKittyZ Calculator - service worker.
    Saves the app for offline use. A new version waits until "Update now" is tapped.
    Bump VERSION here and APP_VERSION in app.js for every release. */
-const VERSION = '1.1.1';
+const VERSION = '1.2';
 const CACHE = 'weirdkittyz-bragg-' + VERSION;
 const FILES = [
   './',
@@ -24,6 +24,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data === 'GET_VERSION' && event.ports[0]) event.ports[0].postMessage(VERSION);
 });
 
 self.addEventListener('activate', (event) => {

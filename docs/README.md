@@ -1,4 +1,4 @@
-# WeirdKittyZ Calculator: Web App Version 1.1.1
+# WeirdKittyZ Calculator: Web App Version 1.2
 
 The iPhone (and iPad) version of the Bragg Calculator. It runs in Safari, installs
 on your Home Screen like an app, and works fully offline.
@@ -21,6 +21,8 @@ Energy conversions (type in either box, the other one fills in):
 - Energy (meV) ⇄ temperature (K): T = E × 11.6045 (E = k<sub>B</sub>T)
 
 Plus a list of common X-ray tube wavelengths. Tap one to use it.
+
+The **More** tab has: check for update, how to add the app to your Home Screen, and short explanations of how each calculation works.
 
 ## Install on iPhone or iPad
 1. Open the link above in **Safari**.
