@@ -10,6 +10,10 @@ For given lattice parameters, it calculates:
 
 ![Screenshot](Screenshot.png)
 
+## Web app (iPhone / iPad)
+There is also a web app version that installs on your Home Screen and works offline:
+**https://weirdkittyz.github.io/BraggCalculator/** ([details](docs/README.md))
+
 ## Install for Windows
 - Download the _.exe_ file from **Releases** on the right side of the screen 
 ## Install for others
@@ -24,4 +28,6 @@ For given lattice parameters, it calculates:
 My code is like a three-legged horse, it is not a fully functioning horse, but it can run :smirk_cat:
 
 This code is created with extensive help from AI.
+
+
 
