@@ -50,4 +50,4 @@ This code is created with extensive help from AI.
 ## License
 © 2026 WeirdKittyZ. All rights reserved.
 
-The apps are free to use. If you want to reuse the code, please ask me first by [opening an issue](https://github.com/WeirdKittyZ/BraggCalculator/issues). It's free, I just want to know. See [LICENSE](LICENSE).
+The apps are free to use. If you want to reuse the code, please ask me first. It's free, I just want to know. See [LICENSE](LICENSE).
