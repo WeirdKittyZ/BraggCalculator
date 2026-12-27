@@ -6,7 +6,7 @@ Small calculators for X-ray and neutron diffraction. There are two versions:
 |---|---|---|
 | **Runs on** | iPhone, iPad, or any computer browser | Windows (or anywhere with Python) |
 | **Get it** | [**Open the web app**](https://weirdkittyz.github.io/BraggCalculator/) | [**Download the .exe**](https://github.com/WeirdKittyZ/BraggCalculator/releases) |
-| **Version** | 1.3 | 4.2 |
+| **Version** | 1.3.1 | 4.2 |
 | **How to use it** | [WebApp/README.md](WebApp/README.md) | [GUI/README.md](GUI/README.md) |
 
 ## What they calculate
@@ -48,6 +48,4 @@ My code is like a three-legged horse, it is not a fully functioning horse, but i
 This code is created with extensive help from AI.
 
 ## License
-© 2026 WeirdKittyZ. All rights reserved.
-
-The apps are free to use. If you want to reuse the code, please ask me first. It's free, I just want to know. See [LICENSE](LICENSE).
+© 2026 WeirdKittyZ. Free to use and reuse, but not for profit: please don't sell it or use it in anything made to earn money. If you share it, keep the license with it and link back here. See [LICENSE](LICENSE).
