@@ -106,7 +106,7 @@ class MainWindow(QMainWindow):
         main_layout.setRowStretch(1, 2)
 
         copyright_label = QLabel(
-            "© 2026 WeirdKittyZ. Built with Microsoft Copilot. Version 4.2. All rights reserved.\n"
+            "© 2026 WeirdKittyZ. Built with Microsoft Copilot. Version 4.2. Free to reuse, not for profit.\n"
             "Uses Qt for Python (PySide6), © The Qt Company Ltd. and contributors, under the LGPL v3. "
             "See THIRD_PARTY_LICENSES.txt."
         )
