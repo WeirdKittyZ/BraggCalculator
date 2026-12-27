@@ -1,0 +1,37 @@
+# Puts the web app (the WebApp folder) online at
+# https://weirdkittyz.github.io/BraggCalculator/
+# Runs by itself whenever something in WebApp changes on the main branch.
+# Needs: Settings > Pages > Source = "GitHub Actions".
+name: Publish web app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "WebApp/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: WebApp
+      - id: deployment
+        uses: actions/deploy-pages@v5
