@@ -6,7 +6,7 @@ Every release
 1. Raise the version in two places, to the same number:
      VERSION      in sw.js
      APP_VERSION  in app.js
-   (1.3.1 for a small fix, 1.4 for a feature.)
+   (For example 1.4.1 for a small fix, 1.5 for a feature.)
    Also update the version in README.md here and in the main README.md.
 2. On github.com/WeirdKittyZ/BraggCalculator open the WebApp folder,
    click Add file > Upload files, drop the changed files, Commit changes.

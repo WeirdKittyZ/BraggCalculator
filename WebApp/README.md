@@ -1,6 +1,6 @@
 # Bragg Calculator: Web App
 
-Version 1.3. Runs in any browser, installs on an iPhone or iPad like an app, and works offline.
+Version 1.3.1. Runs in any browser, installs on an iPhone or iPad like an app, and works offline.
 
 **Open it here:** https://weirdkittyz.github.io/BraggCalculator/
 

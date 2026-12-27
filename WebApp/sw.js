@@ -1,7 +1,7 @@
 /* WeirdKittyZ Calculator - service worker.
    Saves the app for offline use. A new version waits until "Update now" is tapped.
    Bump VERSION here and APP_VERSION in app.js for every release. */
-const VERSION = '1.3';
+const VERSION = '1.3.1';
 const CACHE = 'weirdkittyz-bragg-' + VERSION;
 const FILES = [
   './',

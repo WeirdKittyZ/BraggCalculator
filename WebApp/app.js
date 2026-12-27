@@ -3,7 +3,7 @@
    Nothing is sent over the network; only the typed numbers are kept, in this device's browser storage. */
 'use strict';
 
-const APP_VERSION = '1.3';   // bump together with VERSION in sw.js for every release
+const APP_VERSION = '1.3.1';   // bump together with VERSION in sw.js for every release
 
 /* =====================================================================
    Maths (same formulas as function.py)
@@ -581,7 +581,7 @@ document.addEventListener('touchend', (e) => {
    Start up
    ===================================================================== */
 $('copyright').textContent =
-  `© 2026 WeirdKittyZ. Built with Anthropic Claude. Version ${APP_VERSION}. All rights reserved.`;
+  `© 2026 WeirdKittyZ. Built with Anthropic Claude. Version ${APP_VERSION}. Free to reuse, not for profit.`;
 renderResults('angle');
 renderResults('bragg');
 document.body.dataset.tab = ['angle', 'bragg', 'energy', 'lambda', 'more'].includes(state.tab) ? state.tab : 'angle';
